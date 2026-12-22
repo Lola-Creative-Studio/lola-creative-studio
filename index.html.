@@ -1,0 +1,455 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#171321">
+<meta name="description" content="Lola Creative Studio: sites personalizados, catálogos digitais e identidade visual para pequenos negócios.">
+<title>Lola Creative Studio | Sua marca no digital</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --dark: #171321;
+  --purple: #7254a8;
+  --pink: #f2a5b9;
+  --cream: #fff9f5;
+  --gold: #e7bd75;
+  --text: #30283b;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+}
+a { text-decoration: none; color: inherit; }
+.container { width: 90%; max-width: 1120px; margin: auto; }
+
+header {
+  background: var(--dark);
+  color: white;
+  padding: 20px 0;
+}
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 23px;
+  font-weight: 700;
+}
+.logo span { color: var(--pink); }
+nav { display: flex; gap: 22px; flex-wrap: wrap; }
+nav a { font-size: 13px; color: #eee6f5; }
+nav a:hover { color: var(--pink); }
+
+.hero {
+  background: var(--dark);
+  color: white;
+  padding: 95px 0 110px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::after {
+  content: "✦";
+  position: absolute;
+  right: 8%;
+  top: 15%;
+  font-size: 170px;
+  color: rgba(242,165,185,.12);
+}
+.tag {
+  display: inline-block;
+  border: 1px solid rgba(242,165,185,.6);
+  color: var(--pink);
+  padding: 9px 16px;
+  border-radius: 30px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  margin-bottom: 25px;
+}
+h1, h2 {
+  font-family: 'Playfair Display', serif;
+}
+.hero h1 {
+  font-size: clamp(43px, 7vw, 76px);
+  max-width: 760px;
+  line-height: 1.08;
+  margin-bottom: 22px;
+}
+.hero h1 span { color: var(--pink); }
+.hero p {
+  color: #d8d0e1;
+  max-width: 570px;
+  line-height: 1.8;
+  font-size: 16px;
+  margin-bottom: 32px;
+}
+.btn {
+  display: inline-block;
+  background: var(--pink);
+  color: var(--dark);
+  padding: 15px 24px;
+  border-radius: 8px;
+  font-weight: 700;
+  transition: .2s;
+}
+.btn:hover { transform: translateY(-3px); }
+.btn-outline {
+  border: 1px solid #bda9d4;
+  color: white;
+  padding: 14px 22px;
+  border-radius: 8px;
+  display: inline-block;
+  margin-left: 10px;
+}
+
+section { padding: 80px 0; }
+.section-label {
+  color: var(--purple);
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+.section-title {
+  font-size: clamp(30px, 5vw, 46px);
+  margin-bottom: 18px;
+}
+.section-intro {
+  color: #706879;
+  max-width: 600px;
+  line-height: 1.8;
+  margin-bottom: 38px;
+}
+
+.services {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+.service {
+  background: white;
+  border: 1px solid #eee5ed;
+  padding: 30px;
+  border-radius: 15px;
+  transition: .2s;
+}
+.service:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px #30283b12;
+}
+.service-icon {
+  font-size: 28px;
+  margin-bottom: 18px;
+}
+.service h3 { margin-bottom: 12px; font-size: 19px; }
+.service p { color: #766e7d; line-height: 1.7; font-size: 14px; }
+
+.prices { background: #f4edf4; }
+.price-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+}
+.price-card {
+  background: white;
+  padding: 25px 20px;
+  border-radius: 14px;
+  border: 1px solid #eadfea;
+}
+.price-card h3 { font-size: 16px; min-height: 45px; }
+.price {
+  font-family: 'Playfair Display', serif;
+  font-size: 30px;
+  color: var(--purple);
+  margin: 18px 0;
+}
+.price-card p { color: #766e7d; font-size: 13px; line-height: 1.7; }
+.price-card a {
+  display: block;
+  text-align: center;
+  margin-top: 20px;
+  background: var(--dark);
+  color: white;
+  padding: 11px;
+  border-radius: 7px;
+  font-size: 13px;
+}
+
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+.project {
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  border: 1px solid #eee5ed;
+}
+.project-image {
+  min-height: 220px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #f4b4c7, #785b9d);
+  color: white;
+  font-family: 'Playfair Display', serif;
+  font-size: 35px;
+}
+.project-content { padding: 23px; }
+.project-content h3 { margin-bottom: 9px; }
+.project-content p { color: #766e7d; line-height: 1.7; font-size: 14px; }
+.project-content a {
+  display: inline-block;
+  margin-top: 15px;
+  color: var(--purple);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.about {
+  background: var(--dark);
+  color: white;
+}
+.about p {
+  max-width: 700px;
+  color: #d8d0e1;
+  line-height: 1.9;
+  margin-top: 20px;
+}
+.about .section-label { color: var(--pink); }
+
+.cta {
+  text-align: center;
+  background: #f4edf4;
+}
+.cta p {
+  color: #706879;
+  line-height: 1.8;
+  margin: 15px auto 28px;
+  max-width: 550px;
+}
+
+footer {
+  background: var(--dark);
+  color: #cfc5d9;
+  text-align: center;
+  padding: 30px 15px;
+  font-size: 13px;
+}
+footer strong { color: var(--pink); }
+
+@media(max-width: 760px) {
+  .nav { flex-direction: column; }
+  nav { justify-content: center; gap: 14px; }
+  .hero { padding: 75px 0; }
+  .services, .portfolio-grid { grid-template-columns: 1fr; }
+  .price-grid { grid-template-columns: repeat(2, 1fr); }
+  .btn-outline { margin: 12px 0 0; }
+}
+@media(max-width: 390px) {
+  .price-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="#" class="logo">LOLA <span>✦</span> CREATIVE STUDIO</a>
+    <nav>
+      <a href="#inicio">Início</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#precos">Preços</a>
+      <a href="#portfolio">Portfólio</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+  <div class="container">
+    <span class="tag">CRIATIVIDADE QUE TRANSFORMA</span>
+    <h1>Sua marca merece um espaço <span>no digital.</span></h1>
+    <p>
+      Criamos experiências digitais personalizadas para pequenos negócios,
+      profissionais autônomos e empreendedores que querem apresentar seu
+      trabalho com mais personalidade.
+    </p>
+    <a href="#servicos" class="btn">Conheça nossos serviços</a>
+    <a href="#contato" class="btn-outline">Solicitar orçamento</a>
+  </div>
+</section>
+
+<section id="servicos">
+  <div class="container">
+    <div class="section-label">O que fazemos</div>
+    <h2 class="section-title">Ideias que ganham forma.</h2>
+    <p class="section-intro">
+      Soluções criativas para ajudar sua marca a ter uma presença digital
+      bonita, organizada e com a sua identidade.
+    </p>
+
+    <div class="services">
+      <article class="service">
+        <div class="service-icon">💻</div>
+        <h3>Sites personalizados</h3>
+        <p>Páginas feitas para apresentar sua empresa, seus serviços e facilitar o contato com seus clientes.</p>
+      </article>
+
+      <article class="service">
+        <div class="service-icon">🛍️</div>
+        <h3>Catálogos digitais</h3>
+        <p>Seus produtos organizados em um catálogo digital prático e fácil de compartilhar.</p>
+      </article>
+
+      <article class="service">
+        <div class="service-icon">🎨</div>
+        <h3>Identidade visual</h3>
+        <p>Uma apresentação visual com cores, tipografia e elementos que representam sua marca.</p>
+      </article>
+
+      <article class="service">
+        <div class="service-icon">✨</div>
+        <h3>Design criativo</h3>
+        <p>Materiais digitais personalizados para deixar sua comunicação mais bonita e profissional.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="prices" id="precos">
+  <div class="container">
+    <div class="section-label">Investimento</div>
+    <h2 class="section-title">Preços de lançamento.</h2>
+    <p class="section-intro">
+      Valores iniciais para os primeiros projetos. Cada orçamento é confirmado
+      conforme o que o cliente precisa.
+    </p>
+
+    <div class="price-grid">
+      <article class="price-card">
+        <h3>Catálogo digital</h3>
+        <div class="price">R$ 49,90</div>
+        <p>Organização de produtos, fotos, valores e contato.</p>
+        <a href="#contato">Tenho interesse</a>
+      </article>
+
+      <article class="price-card">
+        <h3>Site básico</h3>
+        <div class="price">R$ 79,90</div>
+        <p>Uma página personalizada com informações e botão de contato.</p>
+        <a href="#contato">Tenho interesse</a>
+      </article>
+
+      <article class="price-card">
+        <h3>Site completo</h3>
+        <div class="price">R$ 119,90</div>
+        <p>Mais seções, apresentação, serviços e galeria de imagens.</p>
+        <a href="#contato">Tenho interesse</a>
+      </article>
+
+      <article class="price-card">
+        <h3>Identidade visual básica</h3>
+        <div class="price">R$ 39,90</div>
+        <p>Paleta de cores, tipografia e logotipo simples.</p>
+        <a href="#contato">Tenho interesse</a>
+      </article>
+    </div>
+    <p style="font-size:12px;color:#766e7d;margin-top:22px;">
+      * Valores promocionais de lançamento. Domínio, hospedagem paga,
+      manutenção e serviços extras são orçados separadamente.
+    </p>
+  </div>
+</section>
+
+<section id="portfolio">
+  <div class="container">
+    <div class="section-label">Nossos projetos</div>
+    <h2 class="section-title">Criatividade em prática.</h2>
+    <p class="section-intro">
+      Alguns exemplos demonstrativos de como uma ideia pode se transformar
+      em uma apresentação digital.
+    </p>
+
+    <div class="portfolio-grid">
+      <article class="project">
+        <div class="project-image">Ateliê Amora ✿</div>
+        <div class="project-content">
+          <h3>Ateliê Amora</h3>
+          <p>Projeto demonstrativo de site para uma profissional de nail design, com serviços, galeria e contato.</p>
+          <a href="https://SEU-LINK-DO-ATELIE" target="_blank" rel="noopener">Visualizar projeto ↗</a>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-image" style="background:linear-gradient(135deg,#d9b77b,#765d42);">
+          Seu próximo projeto
+        </div>
+        <div class="project-content">
+          <h3>Uma ideia, uma marca.</h3>
+          <p>Seu negócio pode ser o próximo projeto apresentado aqui. Vamos criar algo com a sua identidade?</p>
+          <a href="#contato">Criar meu projeto ↗</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="sobre">
+  <div class="container">
+    <div class="section-label">Sobre o estúdio</div>
+    <h2 class="section-title">Pequenas ideias. Grandes possibilidades.</h2>
+    <p>
+      A Lola Creative Studio nasceu com a proposta de tornar a presença
+      digital mais acessível e criativa para pequenos negócios.
+      Acreditamos que toda marca tem uma história e merece uma apresentação
+      que transmita sua personalidade.
+    </p>
+    <p>
+      Nosso objetivo é transformar ideias em projetos digitais com cuidado,
+      criatividade e atenção aos detalhes.
+    </p>
+  </div>
+</section>
+
+<section class="cta" id="contato">
+  <div class="container">
+    <div class="section-label">Vamos conversar?</div>
+    <h2 class="section-title">Sua próxima ideia começa aqui.</h2>
+    <p>
+      Conte um pouco sobre seu negócio e o que você gostaria de criar.
+      Vamos pensar em um projeto especial para sua marca.
+    </p>
+    <a class="btn" href="https://wa.me/5500000000000" target="_blank" rel="noopener">
+      Solicitar orçamento pelo WhatsApp
+    </a>
+    <p style="font-size:12px;margin-top:18px;">
+      Instagram: @SEUINSTAGRAM
+    </p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p><strong>LOLA CREATIVE STUDIO ✦</strong></p>
+  <p style="margin-top:8px;">Criatividade que transforma ideias em presença digital.</p>
+  <p style="margin-top:12px;">© 2026 Lola Creative Studio. Todos os direitos reservados.</p>
+</footer>
+
+</body>
+</html>
